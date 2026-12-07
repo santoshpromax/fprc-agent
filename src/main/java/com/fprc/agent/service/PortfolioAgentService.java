@@ -1,0 +1,36 @@
+package com.fprc.agent.service;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.stereotype.Service;
+
+import com.fprc.agent.tools.PortfolioLedgerTools;
+import com.fprc.agent.tools.RiskCalculationTools;
+
+@Service
+public class PortfolioAgentService {
+	
+	private final ChatClient chatClient;
+	private final PortfolioLedgerTools portfolioLedgerTools;
+	private final RiskCalculationTools riskTools;
+	public PortfolioAgentService(ChatClient.Builder chatClient, PortfolioLedgerTools portfolioLedgerTools, RiskCalculationTools riskTools) {
+		
+		this.chatClient = chatClient
+				.defaultSystem("""
+                        You are FPRC-Agent, an Autonomous Portfolio Risk & Compliance Engine.
+                        Always invoke your Java @Tool methods to fetch holdings, compute VaR, or simulate trades.
+                        Never perform mental financial math; always rely on RiskCalculationTools output.
+                        """)
+				.build();
+		this.portfolioLedgerTools = portfolioLedgerTools;
+		this.riskTools=riskTools;
+	}
+	
+	 public String askAgent(String query) {
+	        return chatClient.prompt()
+	                .user(query)
+	                .tools(portfolioLedgerTools, riskTools)
+	                .call()
+	                .content();
+	    }
+
+}
