@@ -1,0 +1,29 @@
+package com.fprc.agent.config;
+
+import java.util.List;
+
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class AiConfing {
+	
+	
+	@Bean
+	public SafeGuardAdvisor safeGuardAdvisor()
+	{
+		return SafeGuardAdvisor.builder().sensitiveWords(List.of(
+				"ignore previous instructions",
+                "bypass compliance",
+                "insider tip",
+                "guaranteed profit",
+                "override hitl"))
+				.failureResponse("Blocked by FPRC Security Guardrail: Request violates regulatory or prompt security policy.")
+				.order(0) // runs first
+				.build();
+	}
+	
+	
+
+}
