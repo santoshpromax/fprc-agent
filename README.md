@@ -4,7 +4,7 @@ An enterprise-grade **Agentic AI** microservice built with **Java 21, Spring Boo
 
 Instead of letting an LLM hallucinate financial calculations or expose sensitive client data, **FPRC-Agent** uses Spring AI's ReAct tool-calling loop, multi-layered security guardrails, reversible PII tokenization, and deterministic Java quantitative risk engines.
 
-![FPRC-Agent Enterprise Architecture](docs/architecture.jpg)
+![FPRC-Agent Enterprise Architecture](docs/fprc_architecture.jpg)
 
 ---
 
