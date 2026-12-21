@@ -29,8 +29,16 @@ public class PortfolioAgentController {
 	    public String ask(@RequestParam String query) {
 	        return agentService.askAgent(query);
 	    }
-	 
-	
+		/*
+		 * Check statrup Console : after app startup  console should print : >> [RAG
+		 * INIT] Indexed 5 regulatory policy chunks into VectorStore. Multi-Tool + RAG
+		 * Test (Browser): http://localhost:8080/api/fprc/agent/ask?query=Can portfolio
+		 * P-102 buy 50000 USD of COAL? Check both portfolio mandate and regulatory
+		 * policy. (Console me PortfolioLedgerTools + CompliancePolicyTool dono trigger
+		 * honge, aur AI exact POLICY-05 cite karke mana karega!) HITL Rule Lookup Test:
+		 * http://localhost:8080/api/fprc/agent/ask?query=What does firm policy say
+		 * about trades exceeding 100000 USD?
+		 */
 	
 
 }

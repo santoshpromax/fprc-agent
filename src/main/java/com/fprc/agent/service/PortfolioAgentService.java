@@ -5,6 +5,7 @@ import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.stereotype.Service;
 
 import com.fprc.agent.advisor.PiiAndComplianceGuardrailAdvisor;
+import com.fprc.agent.tools.CompliancePolicyTool;
 import com.fprc.agent.tools.PortfolioLedgerTools;
 import com.fprc.agent.tools.RiskCalculationTools;
 
@@ -14,8 +15,10 @@ public class PortfolioAgentService {
 	private final ChatClient chatClient;
 	private final PortfolioLedgerTools portfolioLedgerTools;
 	private final RiskCalculationTools riskTools;
+	private final CompliancePolicyTool compliancePolicyTool;
 	public PortfolioAgentService(ChatClient.Builder chatClient, PortfolioLedgerTools portfolioLedgerTools, 
 			RiskCalculationTools riskTools,SafeGuardAdvisor safeGuardAdvisor,
+			CompliancePolicyTool compliancePolicyTool,
             PiiAndComplianceGuardrailAdvisor piiGuardrailAdvisor) {
 		
 		this.chatClient = chatClient
@@ -30,12 +33,13 @@ public class PortfolioAgentService {
 				.build();
 		this.portfolioLedgerTools = portfolioLedgerTools;
 		this.riskTools=riskTools;
+		this.compliancePolicyTool=compliancePolicyTool;
 	}
 	
 	 public String askAgent(String query) {
 	        return chatClient.prompt()
 	                .user(query)
-	                .tools(portfolioLedgerTools, riskTools)
+	                .tools(portfolioLedgerTools, riskTools, compliancePolicyTool)
 	                .call()
 	                .content();
 	    }

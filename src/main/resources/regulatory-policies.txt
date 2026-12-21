@@ -1,0 +1,14 @@
+[POLICY-01 | SEC Single-Issuer Concentration Rule]
+No single equity position in an institutional client portfolio may exceed 25.0% of Total Portfolio AUM. Any proposed buy order pushing single-stock exposure above 25.0% MUST be rejected by pre-trade compliance.
+
+[POLICY-02 | Basel III Liquidity & Cash Buffer Mandate]
+Institutional portfolios must maintain at least 8.0% liquid cash reserves at all times. Trades that reduce cash balance below 8.0% of Total AUM are non-compliant.
+
+[POLICY-03 | High-Value Trade HITL Dual-Custody Rule]
+Any single trade order exceeding $100,000 USD cannot be auto-executed by automated systems. It MUST be placed into PENDING_MANAGER_APPROVAL status and routed to a Portfolio Manager via audit event stream for dual-custody sign-off.
+
+[POLICY-04 | Value-at-Risk (VaR) Tolerance Threshold]
+Conservative and Balanced portfolios must maintain a 95% daily Value-at-Risk (VaR) below 4.5%. If portfolio VaR exceeds 4.5%, risk rebalancing toward Fixed Income or Cash is recommended.
+
+[POLICY-05 | ESG & Restricted Sector Exclusion]
+Portfolios flagged as ESG-Compliant (such as P-102) are strictly prohibited from purchasing Tobacco, Thermal Coal (COAL, BTU), or Controversial Weapons equities.
